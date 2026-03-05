@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;900&display=swap');
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+    /* Fundo nítido mantido */
+    background-image: url('imagens/fundo_rayssa.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: #fce4ec; 
+    color: #4a4a4a;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Moldura Romântica mantida */
+.borda-romantica {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    border: 12px solid rgba(255, 65, 108, 0.25);
+    pointer-events: none; z-index: 9998; box-sizing: border-box;
+}
+.borda-romantica::before { content: '❤️'; position: absolute; top: -5px; left: -5px; font-size: 20px; }
+.borda-romantica::after { content: '❤️'; position: absolute; bottom: -5px; right: -5px; font-size: 20px; }
+
+/* Blocos transparentes mantidos */
+.hero, .gallery, footer {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: none !important;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 15px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive; font-size: 2.8rem;
+    color: #ff4b2b; text-shadow: 2px 2px 4px rgba(255,255,255,0.9);
+}
+
+.counter-container {
+    background: rgba(255, 255, 255, 0.9); display: inline-block;
+    padding: 15px 25px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#timer { font-weight: bold; color: #ff416c; font-size: 1.3rem; }
+
+/* Fotos grandes mantidas */
+.photo-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px; padding: 15px; max-width: 1200px; margin: 0 auto;
+}
+
+.photo-grid img {
+    width: 100%; height: 350px; object-fit: cover;
+    border-radius: 12px; border: 3px solid white;
+}
+
+/* --- ANIMAÇÕES CORRIGIDAS: POSIÇÃO FIXA --- */
+.coracao-float, .coracao-float-side, .iniciais-float, .iniciais-float-side {
+    position: fixed; /* MUDADO: fixed para acompanhar o toque na janela */
+    pointer-events: none; z-index: 9999;
+    text-shadow: 0 0 10px rgba(255, 65, 108, 0.5);
+    transform: translate(-50%, -50%); /* Centraliza o elemento no ponto de toque */
+}
+
+.coracao-float, .coracao-float-side { font-size: 45px; }
+.iniciais-float, .iniciais-float-side { color: #ff416c; font-weight: 900; font-size: 28px; }
+
+/* Animação central mais lenta para parecer que acompanha */
+.coracao-float, .iniciais-float { animation: flutuarSeguirToque 1.5s ease-out forwards; }
+.coracao-float-side, .iniciais-float-side { animation: flutuarSairSide 1.8s ease-out forwards; }
+
+@keyframes flutuarSeguirToque {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(-50%, -150%) scale(2.5); opacity: 0; }
+}
+
+@keyframes flutuarSairSide {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.8); opacity: 0; }
+}
+
+.music-player {
+    position: fixed; bottom: 25px; right: 25px; background: rgba(255, 255, 255, 0.9);
+    padding: 12px; border-radius: 25px; z-index: 10000; border: 2px solid #ff416c;
+}
+#playBtn { background: #ff416c; color: white; border: none; padding: 7px 20px; border-radius: 20px; font-weight: bold; }

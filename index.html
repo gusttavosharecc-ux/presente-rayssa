@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Rayssa ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="borda-romantica"></div>
+
+    <section class="hero">
+        <h1>Rayssa, você é o meu melhor presente. ❤️</h1>
+        <div class="counter-container">
+            <p>Fazendo meu mundo mais feliz há:</p>
+            <div id="timer">Calculando nosso tempo...</div>
+        </div>
+    </section>
+
+    <div class="music-player">
+        <p>Nossa Música ❤️</p>
+        <audio id="musica" src="musica.mp3"></audio>
+        <button onclick="togglePlay()" id="playBtn">Play ▶️</button>
+    </div>
+
+    <section class="gallery">
+        <h2 class="gallery-title">Nossas Memórias</h2>
+        <div class="photo-grid">
+            <script>
+                const extensoes = ['jpg', 'jpeg', 'webp', 'png'];
+                for(let i=1; i<=43; i++) {
+                    const img = document.createElement('img');
+                    img.alt = "Momento Especial";
+                    img.src = `imagens/foto${i}.jpg`;
+                    let tentativa = 0;
+                    img.onerror = function() {
+                        if (tentativa < extensoes.length) {
+                            this.src = `imagens/foto${i}.${extensoes[tentativa]}`;
+                            tentativa++;
+                        } else {
+                            this.style.display = 'none';
+                        }
+                    };
+                    document.querySelector('.photo-grid').appendChild(img);
+                }
+            </script>
+        </div>
+    </section>
+
+    <footer>
+        <div style="background: rgba(255,255,255,0.7); padding: 25px; border-radius: 20px; margin: 30px; border: 1px solid rgba(255,65,108,0.3);">
+            <p style="font-weight: bold; color: #ff416c; margin-bottom: 8px; font-size: 1.1rem;">
+                FEITO TUDO DO ZERO PARA VC RAY ❤️
+            </p>
+            <p style="font-size: 1rem; color: #4a4a4a; font-weight: 500;">
+                ASS: GUSTAVO MARTINS ❤️🫂
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
